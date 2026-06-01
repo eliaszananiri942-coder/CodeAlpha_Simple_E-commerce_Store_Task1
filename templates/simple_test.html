@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .product { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        img { max-width: 200px; max-height: 200px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Product Image Test</h1>
+    <div id="products"></div>
+    
+    <script>
+        fetch('/debug/')
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const table = doc.querySelector('table');
+                if (table) {
+                    document.getElementById('products').innerHTML = table.outerHTML;
+                }
+            });
+    </script>
+    
+    <h2>Direct Image Test:</h2>
+    <div class="product">
+        <h3>Laptop Image Direct URL:</h3>
+        <img src="/img/products/laptop_product.png" onload="this.className='success'" onerror="this.className='error'">
+        <p>URL: /img/products/laptop_product.png</p>
+    </div>
+</body>
+</html>

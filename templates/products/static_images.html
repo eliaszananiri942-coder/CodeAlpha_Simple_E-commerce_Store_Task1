@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Products with Static Images</h1>
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{% static 'products/' %}{{ product.slug }}_product.png" 
+                 class="card-img-top" 
+                 alt="{{ product.name }}"
+                 style="height: 200px; object-fit: cover;"
+                 onerror="this.src='https://placehold.co/400x200'">
+            <div class="card-body">
+                <h5>{{ product.name }}</h5>
+                <p>${{ product.price }}</p>
+                <a href="{% url 'cart:cart_add' product.id %}" class="btn btn-primary">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

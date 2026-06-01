@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Image Debug Information</h1>
+<div class="card">
+    <div class="card-body">
+        <h3>Products and Their Images:</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Has Image</th>
+                    <th>Image URL</th>
+                    <th>Preview</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{% if product.image %}✅ Yes{% else %}❌ No{% endif %}</td>
+                    <td><code>{{ product.image.url }}</code></td>
+                    <td>
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" style="width: 100px; height: 100px; object-fit: cover;" 
+                                 onerror="this.style.display='none'; this.parentElement.innerHTML='Failed to load'">
+                        {% else %}
+                            No image
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

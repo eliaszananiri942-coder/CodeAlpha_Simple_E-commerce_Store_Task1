@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Welcome, {{ user.username }}!</h1>
+<p>Email: {{ user.email }}</p>
+<a href="{% url 'orders:my_orders' %}" class="btn btn-info">My Orders</a>
+<a href="/" class="btn btn-primary">Shop Now</a>
+{% endblock %}
